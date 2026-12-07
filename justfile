@@ -34,7 +34,11 @@ guix:
 
 netbsd:
     @exec {{QEMU}} \
+    -name {{capitalize(recipe_name())}} \
     -global isa-fdc.fdtypeA=none \
+    -nodefaults \
+    -vga std \
+    -monitor vc \
     -smp 4 \
     -nic user,model=e1000 \
     -bios {{UEFI_BIOS}} \
